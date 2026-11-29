@@ -1,0 +1,2 @@
+# npm writes this; Prettier's 4-space indent would fight it.
+package-lock.json
