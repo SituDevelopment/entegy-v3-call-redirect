@@ -9,8 +9,33 @@ on:
 permissions:
   contents: read
 
+# This repo is public, so it can't call the shared workflows in the internal SituDevelopment/.github
+# repo. These jobs mirror its all.yaml and report the "all / code-style-prettier" and
+# "all / dependencies-npm" checks the org Web Status Checks ruleset requires.
 jobs:
-  # Reports the "all / code-style-prettier" and "all / dependencies-npm" checks the org Web
-  # Status Checks ruleset requires.
-  all:
-    uses: SituDevelopment/.github/.github/workflows/all.yaml@main
+  code-style-prettier:
+    name: all / code-style-prettier
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm clean-install
+      - run: npx prettier --check .
+
+  dependencies-npm:
+    name: all / dependencies-npm
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm clean-install
