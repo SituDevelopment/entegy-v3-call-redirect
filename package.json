@@ -1,0 +1,11 @@
+{
+    "name": "entegy-v3-call-redirect",
+    "private": true,
+    "scripts": {
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "prettier": "^3.9.6"
+    }
+}

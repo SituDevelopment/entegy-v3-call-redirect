@@ -1,0 +1,16 @@
+name: Status Checks
+
+# merge_group runs these checks again in the merge queue, against the default branch plus the
+# queued pull requests ahead of this one, so nothing merges without passing on the latest code.
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  # Reports the "all / code-style-prettier" and "all / dependencies-npm" checks the org Web
+  # Status Checks ruleset requires.
+  all:
+    uses: SituDevelopment/.github/.github/workflows/all.yaml@main
